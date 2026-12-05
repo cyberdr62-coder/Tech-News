@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مكتبة الورّاق</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9ebe3;--surface:#f4f5ef;--ink:#1c2622;--mute:#5b665f;--green:#1f3b33;--brass:#a98544;--wine:#7b2d3b;--line:#cfd3c6;--on-green:#eef0e6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a17;--surface:#1a2420;--ink:#e8eae0;--mute:#9aa69d;--green:#0d1512;--line:#2c3933;--brass:#c3a05d;--wine:#d98796}}
+:root[data-theme="dark"]{--bg:#121a17;--surface:#1a2420;--ink:#e8eae0;--mute:#9aa69d;--green:#0d1512;--line:#2c3933;--brass:#c3a05d;--wine:#d98796}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.9 "Amiri","Noto Naskh Arabic",serif}
+button{font-family:"Noto Sans Arabic",sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{background:var(--green);color:var(--on-green)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.logo{font-size:26px;font-weight:700;letter-spacing:0}
+.cart{font-family:"Noto Sans Arabic",sans-serif;font-size:14px;background:none;border:1px solid var(--brass);color:var(--on-green);border-radius:20px;padding:4px 14px}
+.hero{padding:28px 0 0}
+.hero h1{font-size:clamp(34px,7vw,60px);line-height:1.35;margin:0 0 8px;font-weight:700;max-width:14em}
+.hero p{margin:0 0 28px;max-width:30em;opacity:.85}
+.shelf{display:flex;align-items:flex-end;gap:3px;height:210px;border-bottom:14px solid var(--brass);padding:0 6px;overflow:hidden}
+.spine{flex:1;max-width:44px;min-width:22px;writing-mode:vertical-rl;text-align:center;font:700 clamp(12px,2.8vw,16px)/1 "Amiri",serif;padding:10px 0;border-radius:3px 3px 0 0;color:#f3efe3;box-shadow:inset 3px 0 0 rgba(255,255,255,.12),inset -3px 0 0 rgba(0,0,0,.2);white-space:nowrap;overflow:hidden}
+section{padding:44px 0}
+h2{font-size:30px;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:1px solid var(--line);background:none;color:var(--ink);padding:5px 16px;border-radius:20px;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--green);color:var(--on-green);border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 20px}
+.book{display:flex;flex-direction:column}
+.cover{aspect-ratio:2/3;border-radius:2px 6px 6px 2px;padding:14px 12px;color:#f3efe3;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset -6px 0 0 rgba(0,0,0,.22),inset -7px 0 0 rgba(255,255,255,.1),4px 6px 14px rgba(0,0,0,.22)}
+.cover b{font-size:22px;line-height:1.35}
+.cover i{font-style:normal;font-size:13px;opacity:.85;border-top:1px solid rgba(243,239,227,.4);padding-top:6px}
+.meta{margin:12px 0 2px;font-weight:700;line-height:1.5}
+.au{color:var(--mute);font-size:15px;line-height:1.5}
+.buy{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.price{font-family:"Noto Sans Arabic",sans-serif;font-size:14px;font-weight:600}
+.add{font-size:13px;border:1px solid var(--wine);color:var(--wine);background:none;border-radius:4px;padding:3px 10px}
+.add.on{background:var(--wine);color:var(--surface)}
+.quote{background:var(--surface);border-block:1px solid var(--line);text-align:center}
+.quote blockquote{margin:0 auto;max-width:22em;font-size:clamp(24px,5vw,34px);line-height:1.7}
+.quote cite{display:block;margin-top:10px;font-style:normal;color:var(--mute);font-size:16px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.info h3{margin:0 0 4px;font-size:22px;color:var(--wine)}
+.info p{margin:0;color:var(--mute)}
+footer{background:var(--green);color:var(--on-green);padding:26px 0;font-family:"Noto Sans Arabic",sans-serif;font-size:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <div class="logo">مكتبة الورّاق</div>
+      <button class="cart" id="cart" aria-label="السلة">السلة: <span id="n">٠</span></button>
+    </div>
+    <div class="hero">
+      <h1>لكل كتاب قارئ ينتظره</h1>
+      <p>روايات وتاريخ وفكر وشعر، نختارها بعناية ونوصلها إليك.</p>
+      <div class="shelf" aria-hidden="true" id="shelf"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>الكتب</h2>
+    <p class="sub">اختر قسمًا لتصفّح الرفّ.</p>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap">
+    <blockquote>خيرُ جليسٍ في الزمانِ كتابُ</blockquote>
+    <cite>المتنبي</cite>
+  </div>
+</section>
+
+<section>
+  <div class="wrap info">
+    <div><h3>الشراء</h3><p>أضف الكتب إلى السلة، ونتواصل معك لتأكيد الطلب.</p></div>
+    <div><h3>التوصيل</h3><p>نوصل الطلبات داخل المدينة، ونرتّب الشحن إلى المدن الأخرى.</p></div>
+    <div><h3>الاستبدال</h3><p>إن وصلك كتاب تالف نستبدله لك دون تكلفة.</p></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">مكتبة الورّاق. الأسعار والكتب في هذه الصفحة أمثلة للتجربة.</div></footer>
+
+<script>
+var BOOKS=[
+{t:"موسم الهجرة إلى الشمال",a:"الطيب صالح",c:"روايات",p:5500,k:"#1f4a47"},
+{t:"عزازيل",a:"يوسف زيدان",c:"روايات",p:6000,k:"#6b2a36"},
+{t:"رجال في الشمس",a:"غسان كنفاني",c:"روايات",p:4000,k:"#8a5a2b"},
+{t:"ثلاثية غرناطة",a:"رضوى عاشور",c:"روايات",p:7500,k:"#3b3f6b"},
+{t:"الأيام",a:"طه حسين",c:"سِيَر",p:4500,k:"#2f5a3a"},
+{t:"المقدمة",a:"ابن خلدون",c:"تاريخ وفكر",p:9000,k:"#4a3a2a"},
+{t:"الكامل في التاريخ",a:"ابن الأثير",c:"تاريخ وفكر",p:12000,k:"#2c3e50"},
+{t:"ديوان المتنبي",a:"أبو الطيب المتنبي",c:"شعر",p:5000,k:"#7a5a1e"},
+{t:"أنشودة المطر",a:"بدر شاكر السياب",c:"شعر",p:3500,k:"#2a5a6b"},
+{t:"أحلام مستغانمي",a:"ذاكرة الجسد",c:"روايات",p:4800,k:"#5a2f55"}
+];
+BOOKS[9]={t:"ذاكرة الجسد",a:"أحلام مستغانمي",c:"روايات",p:4800,k:"#5a2f55"};
+var D="٠١٢٣٤٥٦٧٨٩";
+function ar(n){return String(n).replace(/\d/g,function(d){return D[d]})}
+function fmt(n){return ar(n.toLocaleString("en-US"))+" ج.س"}
+var shelf=document.getElementById("shelf");
+BOOKS.concat(BOOKS.slice(0,4)).forEach(function(b,i){
+  var s=document.createElement("div");s.className="spine";s.textContent=b.t;
+  s.style.background=b.k;s.style.height=(120+((i*37)%80))+"px";shelf.appendChild(s);
+});
+var cats=["الكل"].concat(BOOKS.map(function(b){return b.c}).filter(function(c,i,a){return a.indexOf(c)===i}));
+var cur="الكل",cart={};
+var chips=document.getElementById("chips"),grid=document.getElementById("grid");
+function drawChips(){chips.innerHTML="";cats.forEach(function(c){
+  var b=document.createElement("button");b.className="chip";b.textContent=c;
+  b.setAttribute("aria-pressed",c===cur);b.onclick=function(){cur=c;drawChips();drawGrid()};chips.appendChild(b)})}
+function drawGrid(){grid.innerHTML="";
+  BOOKS.forEach(function(b,i){
+    if(cur!=="الكل"&&b.c!==cur)return;
+    var d=document.createElement("article");d.className="book";
+    d.innerHTML='<div class="cover" style="background:'+b.k+'"><b>'+b.t+'</b><i>'+b.a+'</i></div>'+
+    '<div class="meta">'+b.t+'</div><div class="au">'+b.a+'</div>'+
+    '<div class="buy"><span class="price">'+fmt(b.p)+'</span><button class="add'+(cart[i]?' on':'')+'" data-i="'+i+'">'+(cart[i]?'في السلة':'أضف للسلة')+'</button></div>';
+    grid.appendChild(d)})}
+grid.addEventListener("click",function(e){
+  var i=e.target.getAttribute&&e.target.getAttribute("data-i");if(i===null||i===undefined)return;
+  cart[i]=!cart[i];if(!cart[i])delete cart[i];
+  e.target.classList.toggle("on",!!cart[i]);e.target.textContent=cart[i]?"في السلة":"أضف للسلة";
+  document.getElementById("n").textContent=ar(Object.keys(cart).length)});
+drawChips();drawGrid();
+</script>
+</body>
+</html>
